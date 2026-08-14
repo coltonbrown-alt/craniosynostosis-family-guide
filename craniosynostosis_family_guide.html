@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understanding Craniosynostosis — A Guide for Families</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FDF8F1;
+    --card:#FFFFFF;
+    --ink:#33415C;
+    --ink-soft:#5B6B85;
+    --teal:#5FAEBB;
+    --teal-dark:#2E7885;
+    --teal-tint:#E4F3F5;
+    --coral:#F2A488;
+    --coral-dark:#C15E3E;
+    --coral-tint:#FCEDE7;
+    --lav:#B7A6DA;
+    --lav-dark:#5F4C8C;
+    --lav-tint:#F1ECFA;
+    --yellow:#F4C95D;
+    --yellow-dark:#8C6A16;
+    --yellow-tint:#FDF3DD;
+    --mint:#8FCB9B;
+    --mint-dark:#2E6B3E;
+    --mint-tint:#EAF6EC;
+    --radius-lg:28px;
+    --radius-md:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Atkinson Hyperlegible', sans-serif;
+    font-size:18px;
+    line-height:1.7;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    color:var(--ink);
+    line-height:1.15;
+    margin:0;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 24px;}
+  .section{padding:64px 0;}
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    padding:6px 16px;
+    border-radius:999px;
+    margin-bottom:16px;
+  }
+  p{margin:0 0 16px; color:var(--ink-soft); font-size:18px;}
+  .lead{font-size:20px; color:var(--ink);}
+  .card{
+    background:var(--card);
+    border-radius:var(--radius-md);
+    padding:28px;
+    box-shadow:0 4px 20px rgba(51,65,92,0.07);
+  }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    background:linear-gradient(180deg, #FFFDF9 0%, var(--teal-tint) 100%);
+    padding:72px 0 40px;
+    overflow:hidden;
+  }
+  .hero .wrap{display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;}
+  .hero h1{font-size:44px; margin-bottom:18px;}
+  .hero .lead{font-size:21px; margin-bottom:8px;}
+  .hero-note{
+    font-size:15px;
+    color:var(--teal-dark);
+    background:rgba(255,255,255,0.7);
+    display:inline-block;
+    padding:10px 16px;
+    border-radius:12px;
+    margin-top:12px;
+  }
+  .hero-art{display:flex; align-items:center; justify-content:center;}
+  .wave{display:block; width:100%; height:auto; margin-top:-2px;}
+
+  /* STAT BANNER */
+  .stat-banner{
+    background:var(--lav-tint);
+    border-radius:var(--radius-lg);
+    padding:40px;
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:32px;
+    align-items:center;
+  }
+  .stat-num{
+    font-family:'Fredoka', sans-serif;
+    font-weight:700;
+    font-size:56px;
+    color:var(--lav-dark);
+    white-space:nowrap;
+  }
+  .stat-sub{font-size:15px; color:var(--lav-dark); font-weight:600; margin-top:-6px;}
+
+  /* GRID FEATURES */
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .icon-badge{
+    width:52px; height:52px; border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:14px; font-size:26px;
+  }
+
+  /* SUTURE MAP */
+  .map-panel{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px;
+    align-items:center;
+    background:var(--card);
+    border-radius:var(--radius-lg);
+    padding:36px;
+    box-shadow:0 4px 20px rgba(51,65,92,0.07);
+  }
+  .map-panel svg{width:100%; height:auto;}
+  .suture-line{
+    stroke-width:6;
+    stroke-linecap:round;
+    fill:none;
+    cursor:pointer;
+    transition:stroke-width .15s ease, opacity .15s ease;
+    opacity:0.55;
+  }
+  .suture-line:hover, .suture-line.active{opacity:1; stroke-width:9;}
+  .suture-dot{cursor:pointer;}
+  .map-info{min-height:190px;}
+  .map-info-tag{
+    display:inline-block;
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    padding:5px 14px;
+    border-radius:999px;
+    margin-bottom:12px;
+  }
+  .map-info h3{font-size:22px; margin-bottom:8px;}
+  .map-legend{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;}
+  .legend-pill{
+    display:flex; align-items:center; gap:8px;
+    font-size:13px; font-weight:700;
+    background:var(--paper);
+    padding:6px 12px; border-radius:999px;
+    cursor:pointer;
+    border:2px solid transparent;
+  }
+  .legend-pill.active{border-color:currentColor;}
+  .legend-dot{width:10px; height:10px; border-radius:50%;}
+
+  /* STEPS */
+  .step-card{
+    background:var(--card);
+    border-radius:var(--radius-md);
+    padding:24px;
+    box-shadow:0 4px 20px rgba(51,65,92,0.06);
+    position:relative;
+  }
+  .step-num{
+    font-family:'Fredoka', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    color:var(--teal-dark);
+    background:var(--teal-tint);
+    display:inline-block;
+    padding:4px 12px;
+    border-radius:999px;
+    margin-bottom:14px;
+  }
+  .step-card h3{font-size:19px; margin-bottom:8px;}
+  .step-card p{font-size:16px; margin-bottom:0;}
+
+  /* TREATMENT PATHS */
+  .path-card{
+    border-radius:var(--radius-lg);
+    padding:30px;
+  }
+  .path-card h3{font-size:22px; margin-bottom:10px;}
+  .path-card ul{margin:0; padding-left:20px;}
+  .path-card li{margin-bottom:8px; color:var(--ink-soft); font-size:16px;}
+
+  /* REASSURANCE BANNER */
+  .reassure{
+    background:var(--mint-tint);
+    border-radius:var(--radius-lg);
+    padding:44px;
+    text-align:center;
+  }
+  .reassure h2{font-size:28px; color:var(--mint-dark); margin-bottom:14px;}
+  .reassure p{max-width:620px; margin:0 auto; font-size:18px; color:#3B5943;}
+
+  /* COPING TIPS */
+  .tip-card{
+    background:var(--card);
+    border-radius:var(--radius-md);
+    padding:22px;
+    box-shadow:0 4px 20px rgba(51,65,92,0.06);
+    display:flex; gap:14px; align-items:flex-start;
+  }
+  .tip-card .icon-badge{flex-shrink:0; margin-bottom:0;}
+  .tip-card h3{font-size:17px; margin-bottom:6px;}
+  .tip-card p{font-size:15px; margin-bottom:0;}
+
+  /* QUESTIONS */
+  .question-list{
+    background:var(--yellow-tint);
+    border-radius:var(--radius-lg);
+    padding:36px;
+  }
+  .question-list h2{color:var(--yellow-dark);}
+  .question-list ol{padding-left:22px; margin:20px 0 0;}
+  .question-list li{margin-bottom:12px; font-size:17px; color:#5C4711;}
+
+  footer{
+    background:var(--ink);
+    color:#D7DEEB;
+    padding:36px 0;
+    font-size:14px;
+  }
+  footer .wrap{display:flex; flex-direction:column; gap:8px;}
+  footer a{color:#AFCBE0;}
+
+  @media (max-width:760px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .hero h1{font-size:32px;}
+    .grid-2, .grid-3{grid-template-columns:1fr;}
+    .map-panel{grid-template-columns:1fr;}
+    .stat-banner{grid-template-columns:1fr; text-align:center;}
+    .section{padding:44px 0;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" style="background:var(--teal-tint); color:var(--teal-dark);">A guide for families</span>
+      <h1>Understanding your baby's craniosynostosis</h1>
+      <p class="lead">Your care team is here to help you understand what's happening, what comes next, and why most babies do great.</p>
+      <div class="hero-note">Written in plain language, for parents and caregivers.</div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 300 300" width="280" height="280">
+        <ellipse cx="150" cy="170" rx="115" ry="105" fill="#F6DFC7"/>
+        <path d="M60 150 Q70 90 150 75 Q230 90 240 150" fill="none" stroke="#DDBF97" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 14"/>
+        <circle cx="112" cy="175" r="9" fill="#33415C"/>
+        <circle cx="188" cy="175" r="9" fill="#33415C"/>
+        <path d="M120 210 Q150 228 180 210" fill="none" stroke="#33415C" stroke-width="6" stroke-linecap="round"/>
+        <path d="M95 145 Q100 135 110 138" fill="none" stroke="#33415C" stroke-width="5" stroke-linecap="round"/>
+        <path d="M205 145 Q200 135 190 138" fill="none" stroke="#33415C" stroke-width="5" stroke-linecap="round"/>
+        <path d="M70 120 Q40 60 90 40" fill="none" stroke="#F2A488" stroke-width="10" stroke-linecap="round"/>
+        <path d="M230 120 Q260 60 210 40" fill="none" stroke="#5FAEBB" stroke-width="10" stroke-linecap="round"/>
+        <path d="M150 60 Q150 30 150 15" fill="none" stroke="#B7A6DA" stroke-width="10" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C240,80 480,0 720,30 C960,60 1200,10 1440,40 L1440,80 L0,80 Z" fill="#FDF8F1"/></svg>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <span class="eyebrow" style="background:var(--coral-tint); color:var(--coral-dark);">What it is</span>
+    <h2 style="font-size:30px; margin-bottom:20px;">What is craniosynostosis?</h2>
+    <div class="grid-2">
+      <div>
+        <p class="lead">A baby's skull is made of a few bone plates. Between the plates are soft, flexible seams called <strong>sutures</strong>. Think of the seams on a soccer ball or the pieces of a puzzle — they let the skull grow as the brain grows.</p>
+        <p>Craniosynostosis happens when one of those seams closes and turns to solid bone <strong>too early</strong>, before the brain is done growing. The other seams are still open, so the head keeps growing — just not evenly. That's what gives the head its different shape.</p>
+      </div>
+      <div class="card" style="background:var(--teal-tint); box-shadow:none;">
+        <p style="color:var(--teal-dark); font-weight:700; margin-bottom:8px; font-family:'Fredoka',sans-serif;">A simple way to picture it</p>
+        <p style="color:var(--ink); margin-bottom:0;">Imagine a soft-sided tent. If one seam of the tent fabric gets stitched shut, the poles inside still push outward — the tent just has to bulge out somewhere else. A growing brain works the same way with the skull's seams.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="stat-banner">
+      <div>
+        <div class="stat-num">1 in 2,500</div>
+        <div class="stat-sub">babies born with craniosynostosis</div>
+      </div>
+      <div>
+        <h3 style="font-size:20px; margin-bottom:8px; color:var(--lav-dark);">You did not cause this.</h3>
+        <p style="margin-bottom:0; color:#4B3E73;">In most babies, doctors do not find one single cause. It is usually not linked to anything a parent did during pregnancy. A small number of cases are linked to a gene change, and genetic testing can help explain those. Wherever your baby's case falls, you are not alone — this is a known, well-studied, and treatable condition.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <span class="eyebrow" style="background:var(--lav-tint); color:var(--lav-dark);">Explore</span>
+    <h2 style="font-size:30px; margin-bottom:8px;">Where does it happen?</h2>
+    <p style="margin-bottom:24px;">Tap a seam on the head below to learn what that type is called and what it looks like.</p>
+    <div class="map-panel">
+      <svg viewBox="0 0 320 300" role="img" aria-label="Simple diagram of a baby's skull with four sutures a parent can select">
+        <ellipse cx="160" cy="170" rx="120" ry="110" fill="#F6DFC7"/>
+        <path id="line-metopic" class="suture-line" data-key="metopic" stroke="#5FAEBB" d="M160 60 L160 130"/>
+        <path id="line-sagittal" class="suture-line" data-key="sagittal" stroke="#F2A488" d="M160 60 Q160 170 160 280"/>
+        <path id="line-coronal" class="suture-line" data-key="coronal" stroke="#B7A6DA" d="M50 130 Q160 70 270 130"/>
+        <path id="line-lambdoid" class="suture-line" data-key="lambdoid" stroke="#E5A93F" d="M60 220 Q160 275 260 220"/>
+        <circle cx="122" cy="182" r="8" fill="#33415C"/>
+        <circle cx="198" cy="182" r="8" fill="#33415C"/>
+        <path d="M130 220 Q160 236 190 220" fill="none" stroke="#33415C" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="map-info" id="mapInfo">
+          <span class="map-info-tag" id="mapTag" style="background:var(--teal-tint); color:var(--teal-dark);">Start here</span>
+          <h3>Tap a colored line</h3>
+          <p style="margin-bottom:0;">Each colored seam on the head is a suture. When one closes early, doctors name the type by which seam it is.</p>
+        </div>
+        <div class="map-legend">
+          <div class="legend-pill active" data-key="metopic" style="color:#2E7885;"><span class="legend-dot" style="background:#5FAEBB;"></span>Metopic</div>
+          <div class="legend-pill" data-key="sagittal" style="color:#C15E3E;"><span class="legend-dot" style="background:#F2A488;"></span>Sagittal</div>
+          <div class="legend-pill" data-key="coronal" style="color:#5F4C8C;"><span class="legend-dot" style="background:#B7A6DA;"></span>Coronal</div>
+          <div class="legend-pill" data-key="lambdoid" style="color:#8C6A16;"><span class="legend-dot" style="background:#E5A93F;"></span>Lambdoid</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <span class="eyebrow" style="background:var(--teal-tint); color:var(--teal-dark);">Finding out</span>
+    <h2 style="font-size:30px; margin-bottom:20px;">How doctors check for it</h2>
+    <div class="grid-3">
+      <div class="step-card">
+        <span class="step-num">Step 1</span>
+        <h3>They look and feel</h3>
+        <p>A doctor gently feels your baby's head for a hard ridge and looks at the head, face, and ears for changes.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">Step 2</span>
+        <h3>They may take a picture</h3>
+        <p>A CT scan, MRI, or ultrasound can show whether a seam has already closed. This also helps plan treatment.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">Step 3</span>
+        <h3>They may test genes</h3>
+        <p>If your doctor thinks a genetic condition could be involved, a simple gene test can help confirm it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <span class="eyebrow" style="background:var(--coral-tint); color:var(--coral-dark);">Getting better</span>
+    <h2 style="font-size:30px; margin-bottom:8px;">What treatment looks like</h2>
+    <p style="margin-bottom:24px;">The goal of treatment is simple: give your baby's brain room to grow, and help the head take on a more rounded shape. Most babies need one of two paths.</p>
+    <div class="grid-2">
+      <div class="path-card" style="background:var(--teal-tint);">
+        <h3 style="color:var(--teal-dark);">Smaller surgery, then a helmet</h3>
+        <ul>
+          <li>Usually done before your baby is 6 months old</li>
+          <li>Tiny cuts, a short hospital stay — often just one night</li>
+          <li>Your baby wears a custom helmet for several months afterward to help guide the head shape</li>
+        </ul>
+      </div>
+      <div class="path-card" style="background:var(--lav-tint);">
+        <h3 style="color:var(--lav-dark);">Open surgery</h3>
+        <ul>
+          <li>Usually done for babies older than 6 months</li>
+          <li>The surgical team reshapes the bone directly during the operation</li>
+          <li>Hospital stay is usually a few days; no helmet needed afterward</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:20px; margin-bottom:0;">A team makes this plan together — usually a craniofacial surgeon and a neurosurgeon, working with your family. Some babies with very mild cases may not need surgery at all.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="reassure">
+      <h2>Most children do great.</h2>
+      <p>With early diagnosis and the right treatment, most children grow up with a rounded head shape and develop just like their peers. Craniosynostosis is treatable, and your child's care team will be with you at every step.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <span class="eyebrow" style="background:var(--yellow-tint); color:var(--yellow-dark);">For you</span>
+    <h2 style="font-size:30px; margin-bottom:20px;">Taking care of you, too</h2>
+    <div class="grid-2">
+      <div class="tip-card">
+        <div class="icon-badge" style="background:var(--teal-tint);">💬</div>
+        <div><h3>Ask questions, any time</h3><p>No question is too small. Write questions down as they come up so you remember to ask at the next visit.</p></div>
+      </div>
+      <div class="tip-card">
+        <div class="icon-badge" style="background:var(--coral-tint);">🤝</div>
+        <div><h3>Talk with other families</h3><p>Ask your care team about support groups. Talking with parents who have been through this can really help.</p></div>
+      </div>
+      <div class="tip-card">
+        <div class="icon-badge" style="background:var(--lav-tint);">👪</div>
+        <div><h3>Bring someone with you</h3><p>A partner, family member, or friend at appointments can help you remember details and offer support.</p></div>
+      </div>
+      <div class="tip-card">
+        <div class="icon-badge" style="background:var(--mint-tint);">🌤️</div>
+        <div><h3>It's okay to feel a lot</h3><p>Worry, sadness, and relief can all show up at once. These feelings are a normal part of this journey.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0; padding-bottom:80px;">
+  <div class="wrap">
+    <div class="question-list">
+      <h2 style="font-size:26px;">Good questions to bring to your next visit</h2>
+      <ol>
+        <li>What type of craniosynostosis does my baby have?</li>
+        <li>What treatment do you recommend, and why?</li>
+        <li>When would surgery happen, if needed?</li>
+        <li>What are the risks, and how common are they?</li>
+        <li>What will recovery look like for my baby, and for our family?</li>
+        <li>Are there support groups or other families you can connect us with?</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff;">This guide is for general education.</strong> It does not replace advice from your child's own doctor or care team — please talk with them about your baby's specific situation.</div>
+    <div>Sources: Mayo Clinic, Centers for Disease Control and Prevention, and StatPearls (NCBI Bookshelf).</div>
+  </div>
+</footer>
+
+<script>
+  var info = {
+    metopic: {
+      tag: 'Metopic', color: '#5FAEBB', bg: 'var(--teal-tint)',
+      title: 'Metopic suture',
+      text: 'This seam runs from the nose up to the top of the head. When it closes early, the forehead can look narrow and a bit pointed, like a triangle from above.'
+    },
+    sagittal: {
+      tag: 'Sagittal (most common)', color: '#C15E3E', bg: 'var(--coral-tint)',
+      title: 'Sagittal suture',
+      text: 'This seam runs front to back along the top of the head. When it closes early, the head tends to grow long and narrow. This is the most common type.'
+    },
+    coronal: {
+      tag: 'Coronal', color: '#5F4C8C', bg: 'var(--lav-tint)',
+      title: 'Coronal suture',
+      text: 'These seams run from each ear up to the top of the head. When one side closes early, the forehead can look flat on that side. When both close, the head looks short and wide.'
+    },
+    lambdoid: {
+      tag: 'Lambdoid (rare)', color: '#8C6A16', bg: 'var(--yellow-tint)',
+      title: 'Lambdoid suture',
+      text: 'This seam runs across the back of the head. It is the rarest type. When it closes early, the back of the head can look flat on one side.'
+    }
+  };
+
+  function selectSuture(key){
+    var d = info[key];
+    document.getElementById('mapTag').textContent = d.tag;
+    document.getElementById('mapTag').style.color = d.color;
+    document.getElementById('mapTag').style.background = d.bg;
+    document.getElementById('mapInfo').querySelector('h3').textContent = d.title;
+    document.getElementById('mapInfo').querySelector('p').textContent = d.text;
+
+    document.querySelectorAll('.suture-line').forEach(function(el){
+      el.classList.toggle('active', el.dataset.key === key);
+    });
+    document.querySelectorAll('.legend-pill').forEach(function(el){
+      el.classList.toggle('active', el.dataset.key === key);
+    });
+  }
+
+  document.querySelectorAll('.suture-line').forEach(function(el){
+    el.addEventListener('click', function(){ selectSuture(el.dataset.key); });
+  });
+  document.querySelectorAll('.legend-pill').forEach(function(el){
+    el.addEventListener('click', function(){ selectSuture(el.dataset.key); });
+  });
+
+  selectSuture('metopic');
+</script>
+
+</body>
+</html>
